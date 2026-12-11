@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "7f3e4b2a-9c10-4f8b-8a21-5d9c3e1b4a01",
+    "name": "MailTrust API — Email Validation & Signup Fraud",
+    "description": "Postman Collection v2.1 for MailTrust API v2.0.0. Set the collection variable `API_KEY` to your gateway or marketplace secret before running requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-Gateway-Secret",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://mailtrust-api.duckdns.org",
+      "type": "string"
+    },
+    {
+      "key": "API_KEY",
+      "value": "YOUR_API_KEY",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Validate Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@gmial.com\",\n  \"check_avatar\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/validate/email",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "validate",
+            "email"
+          ]
+        },
+        "description": "Normalize an email address, strip provider +aliases/dot-variations, detect domain typos (did_you_mean), check Gravatar, and perform MX/SPF/DMARC/BIMI/MTA-STS DNS validation."
+      },
+      "response": []
+    },
+    {
+      "name": "Validate Domain",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domain\": \"google.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/validate/domain",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "validate",
+            "domain"
+          ]
+        },
+        "description": "Evaluate domain email readiness, Tranco Top 1M rank, inferred company name, typo detection, and MX/SPF/DMARC/BIMI/MTA-STS DNS posture."
+      },
+      "response": []
+    },
+    {
+      "name": "Validate Batch (up to 50 emails)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emails\": [\n    \"alice@stripe.com\",\n    \"temp@mailinator.com\",\n    \"user@gmial.com\"\n  ],\n  \"check_avatar\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/validate/batch",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "validate",
+            "batch"
+          ]
+        },
+        "description": "Concurrently validate 1 to 50 email addresses and return aggregate verdict counts plus per-email validation details."
+      },
+      "response": []
+    },
+    {
+      "name": "Enrich Signup Risk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Gateway-Secret",
+            "value": "{{API_KEY}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@mailinator.com\",\n  \"ip\": \"1.1.1.1\",\n  \"user_agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36\",\n  \"check_avatar\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/enrich/signup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "enrich",
+            "signup"
+          ]
+        },
+        "description": "Score signup fraud risk combining email intelligence, Tor/datacenter IP check, and User-Agent automation signals."
+      },
+      "response": []
+    }
+  ]
+}
